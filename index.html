@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14534A">
+<title>جرد المخزون</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#E9ECEA;--card:#fff;--ink:#16211F;--mut:#5A6865;--line:#C9D1CE;--brand:#14534A;--on:#fff;--label:#F2C230;--bad:#B3261E;--ok:#14734F;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1716;--card:#1A2523;--ink:#E8EFED;--mut:#9DAEAA;--line:#33433F;--brand:#1F6F62;--bad:#FF8A80;--ok:#63D2A5;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans Arabic",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:0;flex:1}
+header button,header select{background:#ffffff26;color:#fff;border:0;border-radius:20px;min-height:40px;padding:4px 14px;width:auto;max-width:45vw;font-size:14px}
+header option{color:#16211F}
+.small{font-size:13px;margin:6px 0}
+.pgb{height:7px;background:#ffffff30;border-radius:4px}.pgb i{display:block;height:100%;width:0;background:var(--label);border-radius:4px}
+main{max-width:640px;margin:auto;padding:12px}
+section{display:none}section.on{display:block}
+input,select{font:inherit;width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button,.btn{font:inherit;font-weight:700;min-height:46px;padding:8px 16px;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer;display:inline-block;text-align:center}
+button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.danger{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+:focus-visible{outline:3px solid var(--label);outline-offset:1px}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}.row>input{flex:1;min-width:0}.row>button{flex:none}.row>input[type=checkbox]{flex:none;width:auto}
+.tag{background:var(--card);border-radius:18px;border-top:8px solid var(--label);padding:12px 16px;text-align:center}
+.tag.bad{border-top-color:var(--bad)}
+.tag .code{font-size:28px;font-weight:800;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:700;font-size:13px}
+.step{display:flex;justify-content:space-between;align-items:center}
+.step>button{width:64px;height:64px;border-radius:50%;font-size:32px;flex:none;padding:0}
+.step .n{background:none;color:var(--ink);font-size:48px;line-height:1.1;padding:0 12px}
+.diff{display:inline-block;border-radius:12px;padding:1px 12px;font-size:13px;font-weight:700;color:var(--bad);border:1px solid var(--bad)}
+.scanbox{margin:10px 0;padding:12px;border:2px dashed var(--ok);color:var(--ok);border-radius:12px;font-weight:800}
+.pack,.chips{display:flex;gap:6px}
+.pack button,.chips button{flex:1;border-radius:20px;min-height:40px;padding:4px 6px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pack button.on{background:var(--brand);color:#fff}
+.chips{margin:8px 0}.chips button.on{background:var(--label);color:#16211F;border-color:var(--label)}
+.search{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:14px;padding:5px;margin:10px 0 8px}
+.search input{border:0;flex:1;min-width:0;background:transparent}
+.search button{background:var(--bg);color:var(--ok);width:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none}
+.search button.live{background:var(--bad);color:#fff}
+.mut{color:var(--mut);font-size:14px}
+ul{list-style:none;margin:8px 0;padding:0}
+li{background:var(--card);border-radius:12px;margin-bottom:6px;padding:8px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer;border-inline-start:6px solid var(--line)}
+li>div{min-width:0;overflow-wrap:anywhere}
+li.done{border-inline-start-color:var(--ok)}li.diffr{border-inline-start-color:var(--bad)}li.sel{border-inline-start-color:var(--label);box-shadow:0 0 0 2px var(--label)}
+li.grp{background:none;border:0;font-weight:800;font-size:13px;color:var(--mut);cursor:default;padding:8px 4px 0}
+.stats{display:flex;gap:16px;flex-wrap:wrap}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;font-size:12px}
+nav button.on{color:var(--ok)}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(94vw,520px);padding:16px;max-height:85vh}
+dialog::backdrop{background:#0008}
+dialog li{background:var(--bg)}
+label{display:block;margin:8px 0}
+input[type=file]{display:none}
+.warn{background:#B3261E;color:#fff;border-radius:6px;padding:4px 8px;margin-bottom:6px}
+.bc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.bc span{overflow-wrap:anywhere}.bc button{flex:none}
+.cam{position:relative;height:240px;background:#000;border-radius:8px;overflow:hidden}.cam video{width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;left:6%;right:6%;top:38%;height:24%;border:3px solid var(--label);border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="t"><h1 id="title">جرد المخزون</h1><select id="loc" aria-label="الموقع"></select><button id="menuBtn" aria-label="القائمة">☰</button></div>
+<div class="t small" id="locRow"><span id="prog"></span><button id="report">ملخص ‹</button></div>
+<div class="pgb" id="pgb"><i></i></div>
+</header>
+<main>
+<section id="count" class="on">
+  <div class="tag" id="tag" aria-live="polite"></div>
+  <div class="search"><input id="countSearch" placeholder="ابحث بالكود أو الاسم" autocomplete="off"><button data-mic="countSearch" aria-label="بحث بالصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button data-cam="countSearch" aria-label="تصوير رقم الصنف"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+  <div class="chips" id="cf"><button data-f="todo">لم يُجرد <b></b></button><button data-f="done">مجرود <b></b></button><button data-f="all">الكل <b></b></button></div>
+  <ul id="countList"></ul>
+</section>
+<section id="link">
+  <div class="tag" id="linkTag"></div>
+  <div class="pack" id="packRow" style="margin-top:8px"><button data-pack="1">حبة</button><button data-pack="12">كرتون ×12</button><button data-pack="other">عدد آخر</button></div>
+  <label id="packBox" hidden>عدد الحبات لهذا الباركود<input id="pack" type="number" min="1" value="1" inputmode="numeric"></label>
+  <div class="search"><input id="linkSearch" placeholder="ابحث بالكود أو الاسم" autocomplete="off"><button data-mic="linkSearch" aria-label="بحث بالصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button data-cam="linkSearch" aria-label="تصوير رقم الصنف"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+  <div class="chips" id="lf"><button data-f="no">غير مربوط <b></b></button><button data-f="yes">مربوط <b></b></button><button data-f="all">الكل <b></b></button></div>
+  <ul id="linkList"></ul>
+</section>
+<section id="items">
+  <div class="search"><input id="itemSearch" placeholder="ابحث بالكود أو الاسم أو الباركود" autocomplete="off"><button data-mic="itemSearch" aria-label="بحث بالصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button data-cam="itemSearch" aria-label="تصوير رقم الصنف"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+  <div class="row"><select id="filter"><option value="all">كل الأصناف</option><option value="done">تم جردها</option><option value="todo">لم تجرد</option><option value="diff">فيها فرق</option><option value="linked">مربوطة بباركود</option><option value="nobc">غير مربوطة</option></select></div>
+  <ul id="itemList"></ul>
+</section>
+<section id="data">
+  <label class="btn">رفع ملف Excel<input type="file" id="file" accept=".xlsx,.xls,.csv"></label>
+  <button id="export">تصدير إلى Excel</button>
+  <p class="stats" id="stats"></p>
+  <p class="mut">البيانات محفوظة في هذا الجوال فقط. صدّر نسخة بعد كل جرد. ملف التصدير يمكن رفعه من جديد لاستعادة الأصناف والباركودات.</p>
+  <div class="row"><button class="danger" id="zero">ابدأ جرداً جديداً</button><button class="danger" id="wipe">احذف كل البيانات</button></div>
+</section>
+</main>
+<nav><button data-t="count" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M12 8v8M16 8v8"/></svg><span>الجرد</span></button><button data-t="link" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg><span>الربط</span></button><button data-t="items" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>الأصناف</span></button><button data-t="data" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>الملفات</span></button></nav>
+<dialog id="menu">
+  <div class="row"><input id="manual" placeholder="أدخل الباركود يدوياً" autocomplete="off" dir="ltr"><button id="manualBtn">أدخل</button></div>
+  <div class="row"><button class="alt" id="undo">تراجع عن آخر مسح</button></div>
+  <label class="row"><input type="checkbox" id="showZero" checked> إظهار الأصناف ذات الرصيد صفر</label>
+  <label class="row"><input type="checkbox" id="auto" checked> انتقل للصنف التالي بعد الربط</label>
+  <h4>آخر عمليات المسح</h4><ul id="recent"></ul>
+  <div class="row"><button class="alt" id="menuClose">إغلاق</button></div>
+</dialog>
+<dialog id="dlg"></dialog>
+<script src="xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
